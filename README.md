@@ -2,7 +2,7 @@
 
 供 AI Agent 使用的个人知识库底座：内容类型目录、原件保护、来源追溯，以及 11 个记录、查询、采集、分析和信息维护 Skill。支持飞书录音同步；会议、交流与授课使用统一入库入口。
 
-底座和真实知识库分开放置。此项目不包含个人笔记、账号、录音或凭证。GitHub 仓库：[jinchenma-knowledge-base](https://github.com/jinchenma94/jinchenma-knowledge-base)。许可证尚待确定。
+底座和真实知识库分开放置。此项目不包含个人笔记、账号、录音或凭证。GitHub 仓库：[jinchenma-knowledge-base](https://github.com/jinchenma94/jinchenma-knowledge-base)。采用 [CC BY-NC 4.0](LICENSE)，仅限非商业用途；公开分享或发布二创时须署名、标注来源并说明修改。
 
 ## 快速开始
 
@@ -86,3 +86,21 @@ python3 scripts/check_project.py
 ```
 
 校验脚本支持本项目使用的扁平 Frontmatter 子集；不是完整 YAML/JSON Schema 实现，也不是操作系统写保护。Agent 仍须执行写前检查、来源核对和授权边界。Git 与外部备份由使用者按需配置；本项目不自动提交、推送或发布。
+
+## 许可与署名
+
+Copyright © 2026 金尘马（Jinchenma）。
+
+除另行标注的第三方内容外，本仓库中的规则、Skill、脚本、模板、示例和文档统一采用 **Creative Commons 署名—非商业性使用 4.0 国际许可协议（CC BY-NC 4.0）**。许可全文见 [LICENSE](LICENSE)，署名信息见 [NOTICE](NOTICE)，中文概要见 [CC 官方说明](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)。
+
+- 允许在非商业用途下学习、使用、复制、修改和分享。
+- 未经权利人另行授权，禁止将本项目或其改编作品用于商业用途。非商业性的具体含义以许可全文为准。
+- 公开分享本项目或发布二次创作时，须署名“金尘马（Jinchenma）”，保留版权及许可声明，提供原项目和许可证链接，并注明是否修改；已有修改说明也应保留。
+- 署名不得暗示原作者为二创版本或其使用方式背书。个人修改无需强制公开。
+
+署名示例（按实际修改情况填写）：
+
+> 本项目基于[金尘马（Jinchenma）的 jinchenma-knowledge-base](https://github.com/jinchenma94/jinchenma-knowledge-base) 修改。
+> 原项目采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)；本版本修改了……，仅供非商业用途。
+
+上述说明是许可概要，完整权利、条件、例外和限制以 LICENSE 为准。外部依赖适用其各自许可证；使用者自行保存的知识内容不因使用本底座而自动采用本许可。本项目属于源码公开、非商业许可项目。
