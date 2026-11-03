@@ -10,6 +10,7 @@ description: 从飞书智能纪要与妙记入口发现新录音，增量保存�
 ## 固定语义
 
 - 用户约定：“同步录音豆”是保存完整逐字稿，并由 Agent 基于逐字稿生成一份会议、交流或授课整理页。不默认保存飞书自动纪要全文；不将范围缩小为标题含 soundcore Work 的录音。
+- 例外：录音开头明确声明是临时想法的，由 meeting-ingestion 的“临时想法分流门”存为一篇受保护随记，不生成逐字稿和整理页。发现阶段只有元数据，不按标题或时长预判，也不因录音短而跳过；分流只在取得逐字稿后发生。
 
 - 每次同时查询飞书智能纪要 Docx 与当前用户拥有的妙记。任一列表 URL 只触发同步；列表发现始终使用 CLI，不用浏览器抓取页面。
 - 双源发现只用于找到录音、确定关联编号和来源元数据，不要求双份纪要入库。飞书摘要可临时用于查漏；先完整阅读逐字稿并独立整理，再对照摘要，差异回到原话核对。摘要缺失不阻塞整理。
@@ -60,6 +61,8 @@ python3 "${agent_root}/skills/sync-feishu-recordings/scripts/discover_feishu_rec
 - 会议、交流或授课页通过 derived_from 关联该原稿；
 - 远端标识来自 minute_token、feishu_minute_token、note_id、doc_token，或明确的 /minutes/<token> 来源 URL。
 
+临时想法录音的本地完整链是一篇 `source: 飞书录音`、`protected: true` 且 `source_url` 指向该录音的随记。账本记录带 `route: personal_thought`，`local_transcript_path` 指向随记，`transcript_sha256` 与 `transcript_bytes` 校验随记正文，`local_structured_path` 为空。
+
 只有全部分页完成后才能下载和分析队列项目。
 
 ## 队列执行
@@ -70,8 +73,8 @@ python3 "${agent_root}/skills/sync-feishu-recordings/scripts/discover_feishu_rec
 3. 原生 Transcript 完整时绝不调用 ASR。原生 Transcript 缺失、明确截断、正文为空或 Manifest/字节数/SHA-256 校验失败时，停止保存该残稿，使用 minute_token 对应的妙记录音；没有妙记录音时才使用 Docx 中明确标注的录音附件。上游已经确认逐字稿不全时向 meeting-ingestion 传 `--skip-native-transcript`，不得重复下载残稿；状态未知时才临时读取原生稿做完整性检测。
 4. 妙记录音先通过 `lark-cli minutes +download --url-only` 取得一天内有效的官方签名 URL，再把该 HTTPS URL 显式交给 `audio-transcription`。下载与转写 Bundle 只写入知识库 `.临时`；Manifest 不保存签名 query。录音不可下载时标为 `partial`，不得用残稿冒充完整稿。
 5. 用户已经指定 Provider 与模式时直接沿用，不重复询问。未提供时，在下载录音和提交 ASR 前按整批只询问一次：单人/硅基流动或多人/阿里云；确认前状态为 `awaiting_transcription_confirmation`。阿里云任务保存 Bundle 与 task_id，续跑只使用 `--resume`，不得重复提交。
-6. 取得完整逐字稿后继续处理本批其他项目，统一展示内容概览与说话人候选，再暂停一次等待整批确认。
-7. 用户确认后交给会议、交流或授课类型门完成正式写入、Frontmatter 校验、传播验证和临时产物清理。默认只保存受保护逐字稿与一份整理页；`derived_from` 关联正式逐字稿，不创建飞书自动纪要页或悬空 Wiki 链接。来源 URL、录音时间、`minute_token`、`note_id`、`doc_token` 按实际可得信息保留，不因省略摘要而丢失。
+6. 取得完整逐字稿后先运行 meeting-ingestion 的“临时想法分流门”。命中 `personal_thought` 的项目直接发布为随记，再按第 9 步标记 `completed`，不进入说话人确认；`needs_confirmation` 与说话人候选一起放进本批确认。其余项目继续处理，统一展示内容概览与说话人候选，再暂停一次等待整批确认。
+7. 未分流的项目在用户确认后交给会议、交流或授课类型门完成正式写入、Frontmatter 校验、传播验证和临时产物清理。默认只保存受保护逐字稿与一份整理页；`derived_from` 关联正式逐字稿，不创建飞书自动纪要页或悬空 Wiki 链接。来源 URL、录音时间、`minute_token`、`note_id`、`doc_token` 按实际可得信息保留，不因省略摘要而丢失。
 8. 已入库 minutes_only 后新出现同 minute_token 智能纪要时，只刷新 Agent 同步账本中的来源元数据与水位，不补摘要全文、不改已有整理页。只有用户明确要求保存手工补充或确认过的飞书纪要时，才按指定范围另存，并与已有原件查重。
 9. 使用规范 item_key 更新状态：
 

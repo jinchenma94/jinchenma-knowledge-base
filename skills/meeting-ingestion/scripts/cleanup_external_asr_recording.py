@@ -101,7 +101,13 @@ def cleanup_original_source(vault: Path, manifest: dict[str, Any]) -> str | None
     return str(resolved)
 
 
-def cleanup(vault_root: Path, meeting_bundle_path: Path, formal_transcript: Path) -> dict[str, Any]:
+def cleanup(
+    vault_root: Path,
+    meeting_bundle_path: Path,
+    formal_transcript: Path,
+    *,
+    payload_verified: bool = False,
+) -> dict[str, Any]:
     vault = vault_root.expanduser().resolve(strict=True)
     meeting_path = meeting_bundle_path.expanduser().resolve(strict=True)
     formal = formal_transcript.expanduser().resolve(strict=True)
@@ -118,7 +124,8 @@ def cleanup(vault_root: Path, meeting_bundle_path: Path, formal_transcript: Path
     expected_bytes = transcript.get("bytes")
     if not isinstance(expected_bytes, int) or expected_bytes < 0:
         raise CleanupError("会议 Bundle 中的 Transcript 字节数无效")
-    formal_transcript_payload(formal, expected_bytes, expected_sha)
+    if not payload_verified:
+        formal_transcript_payload(formal, expected_bytes, expected_sha)
     external_bundle = inside(vault, str(transcript.get("external_bundle_path") or ""))
     manifest_path = external_bundle / "manifest.json"
     manifest = read_json(manifest_path)

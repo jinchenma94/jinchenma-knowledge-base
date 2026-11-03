@@ -35,6 +35,9 @@ SYNC_LEDGER_RELATIVE = Path(".local/sync-feishu-recordings/sync-ledger.json")
 DEFAULT_SYNC_LEDGER = AGENT_ROOT / SYNC_LEDGER_RELATIVE
 TRANSCRIPT_ROOT = Path("12-逐字稿")
 SMART_NOTE_ROOT = Path("14-收藏/15-文档/飞书智能纪要")
+PERSONAL_THOUGHT_ROOT = Path("10-随记")
+# Written by meeting-ingestion/scripts/route_personal_thought.py.
+PERSONAL_THOUGHT_MARKER = "\nsource: 飞书录音\n".encode("utf-8")
 STRUCTURED_DIRS = (Path("20-交流/11-会议"), Path("20-交流/10-交谈"), Path("20-交流/12-授课"))
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 SOURCE_METADATA_BLOCK_RE = re.compile(
@@ -574,6 +577,44 @@ def local_time(metadata: dict[str, Any], linked_metadata: dict[str, Any] | None)
     return None
 
 
+def personal_thought_states(vault_root: Path) -> list[dict[str, Any]]:
+    """Routed thought recordings: a protected 随记 is their whole local chain."""
+    states: list[dict[str, Any]] = []
+    for path in iter_markdown(vault_root, PERSONAL_THOUGHT_ROOT):
+        raw = path.read_bytes()
+        closing = raw.find(b"\n---\n", 4) if raw.startswith(b"---\n") else -1
+        if closing < 0 or PERSONAL_THOUGHT_MARKER not in raw[: closing + 1]:
+            continue
+        metadata = parse_frontmatter(path)
+        source_url = metadata.get("source_url")
+        body = raw[closing + len(b"\n---\n") :]
+        gaps: list[str] = []
+        # The fallback parser without PyYAML keeps booleans as strings.
+        protected = metadata.get("protected") in (True, "true")
+        if metadata.get("type") != "随记" or not protected or not body.strip():
+            gaps.append("personal_thought_page_invalid")
+        relative = path.relative_to(vault_root).as_posix()
+        states.append({
+            "path": relative,
+            "stem": path.stem,
+            "route": "personal_thought",
+            "doc_token": token_from_url(source_url, "docx"),
+            "note_id": None,
+            "minute_token": token_from_url(source_url, "minutes"),
+            "source_url": source_url,
+            "complete": not gaps,
+            "gaps": gaps,
+            "transcript_path": relative,
+            "structured_path": None,
+            "local_time": local_time(metadata, None),
+            "title": path.stem,
+            "transcript_sha256": hashlib.sha256(body).hexdigest(),
+            "transcript_bytes": len(body),
+            "smart_note_paths": [],
+        })
+    return states
+
+
 def local_inventory(vault_root: Path) -> dict[str, Any]:
     smart_pages: list[dict[str, Any]] = []
     transcripts: list[dict[str, Any]] = []
@@ -691,6 +732,11 @@ def local_inventory(vault_root: Path) -> dict[str, Any]:
             "transcript_bytes": metadata.get("transcript_bytes"),
             "smart_note_paths": [smart["path"] for smart in linked_smart],
         }
+        transcript_states.append(state)
+        if state["complete"]:
+            complete.append(state)
+
+    for state in personal_thought_states(vault_root):
         transcript_states.append(state)
         if state["complete"]:
             complete.append(state)
@@ -1413,6 +1459,8 @@ def ledger_record(
         "local_smart_note_paths": list(state.get("smart_note_paths", [])),
         "indexed_at": now_iso(),
     })
+    if state.get("route"):
+        value["route"] = state["route"]
     if ai_note_create_time is not None:
         value["ai_note_create_time"] = ai_note_create_time
     else:
@@ -1531,7 +1579,7 @@ def upsert_completed_ledger_item(vault_root: Path, item: dict[str, Any]) -> str:
     if not match or not match.get("complete"):
         raise SyncError(
             "completion_gate_failed",
-            "A completed queue item must have a verified protected transcript and derived page.",
+            "A completed queue item must have a verified protected transcript and derived page, or a routed personal thought.",
             details={"item_key": item.get("item_key")},
             exit_code=5,
         )
