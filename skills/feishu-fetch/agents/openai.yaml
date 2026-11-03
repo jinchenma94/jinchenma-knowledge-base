@@ -1,0 +1,4 @@
+interface:
+  display_name: "飞书妙记下载"
+  short_description: "使用 lark-cli 下载飞书妙记逐字稿与说话人元数据"
+  default_prompt: "Use $feishu-fetch to download this Feishu Minutes link into the vault staging directory."

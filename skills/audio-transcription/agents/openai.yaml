@@ -1,0 +1,4 @@
+interface:
+  display_name: "音频转录"
+  short_description: "统一执行单人或多人音视频转录并输出可校验 Bundle"
+  default_prompt: "Use $audio-transcription to transcribe this audio with an explicitly confirmed provider and mode."

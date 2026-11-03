@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "skills": [
+    {
+      "name": "ai-dialogue-ingest",
+      "path": "skills/ai-dialogue-ingest",
+      "description": "保存当前或指定 AI 对话的完整原稿，并自动整理可复用的知识、创作素材与用户原话。用于保存或沉淀讨论；明确只要原稿时跳过整理，不生成文章或口播成稿。",
+      "mutating": true
+    },
+    {
+      "name": "audio-transcription",
+      "path": "skills/audio-transcription",
+      "description": "将本地音频、视频或 HTTPS 媒体确定性转写为统一、可校验的 Transcript Bundle；单人口播使用硅基流动 SenseVoice，多人会议、访谈或播客使用阿里云 Paraformer Speaker Diarization。用户要求语音转文字、视频逐字稿、多人说话人分离，或其他 Skill 需要独立 ASR 能力时使用；Provider 或单人/多人未明确时先集中确认，不负责下载业务来源或知识库入库。",
+      "mutating": true
+    },
+    {
+      "name": "capture",
+      "path": "skills/capture",
+      "description": "保存一条个人想法或日记文字，只纠正明确的 ASR 错误，其余原文完整保留。用于“记录一下”“记个想法”“记日记”等纯文字记录，不处理带音频原件或外部材料的输入。",
+      "mutating": true
+    },
+    {
+      "name": "enrich",
+      "path": "skills/enrich",
+      "description": "创建或更新人物、组织、媒体账号、项目及三个规范个人页面，整合当前认知、来源、关系、时间线和开放事项。用户要求补全实体、传播已确认事实或更新个人长期信息时使用；未经确认的原始记录候选先使用 entity-propagation，主题页按契约直接维护。",
+      "mutating": true
+    },
+    {
+      "name": "entity-propagation",
+      "path": "skills/entity-propagation",
+      "description": "从用户明确指定的少量原始记录中提取人物、组织、媒体账号、项目及个人信息更新候选，经逐项确认后传播到规范页面。用于“从这些原始记录更新实体”“分析记录里哪些信息该传导”等请求；不扫描全库，不处理上游材料入库，也不自动写入未确认候选。",
+      "mutating": true
+    },
+    {
+      "name": "feishu-fetch",
+      "path": "skills/feishu-fetch",
+      "description": "使用 lark-cli 将飞书或 Lark 妙记链接下载为本地逐字稿、说话人列表、基础详情和交接清单。用户提供 `*.feishu.cn/minutes/*`、`*.larksuite.com/minutes/*` 链接并要求下载、保存文字记录，或其他 Skill 需要先取得妙记原始内容时使用；首版不处理普通文档、Wiki、表格，也不负责会议总结或知识库入库。",
+      "mutating": true
+    },
+    {
+      "name": "knowledge-analysis",
+      "path": "skills/knowledge-analysis",
+      "description": "围绕一个明确问题分析当前完整 AI 对话、已保存的完整材料或用户指定的有限材料组，先生成候选分析与候选个人观点；用户一次确认内化后保存分析页（知识）和观点页。材料不完整或来源无法持久化时只讨论，不写库。",
+      "mutating": true
+    },
+    {
+      "name": "media-ingest",
+      "path": "skills/media-ingest",
+      "description": "处理用户明确指定的外部已发布内容和媒体，包括 URL、网页文章、推文、Newsletter、微信公众号、抖音及其他自媒体内容，以及 PDF、书籍、视频、音频、图片、文档或代码仓库；将原始载体或稳定来源、可读文本和派生分析分层保存。用于单个或明确小批次外部来源；不处理用户自己的想法、会议、个人语音或用户主讲的授课活动，后者分别交给对应专用 Skill；不扫描整个 90-多媒体资源。",
+      "mutating": true
+    },
+    {
+      "name": "meeting-ingestion",
+      "path": "skills/meeting-ingestion",
+      "description": "将会议、访谈、通话或非正式交流的本地逐字稿或飞书妙记链接加工为受保护原稿、结构化会议或交流页、实体关系、时间线和行动项。用户提供会议或交流材料并要求入库时使用；用户主讲的课程或直播课使用本 Skill 的授课分支。正式写入前必须确认说话人，纳入范围的实体传播完成前不算完成。",
+      "mutating": true
+    },
+    {
+      "name": "query",
+      "path": "skills/query",
+      "description": "只读查询个人知识库并用本地证据回答问题，或为选题、观点、主题和待论证内容生成可追溯的创作素材包。区分个人观点、个人经历、外部证据、历史输出、冲突与缺口；不写入或修复页面。",
+      "mutating": false
+    },
+    {
+      "name": "sync-feishu-recordings",
+      "path": "skills/sync-feishu-recordings",
+      "description": "从飞书智能纪要与妙记入口发现新录音，增量保存完整逐字稿并生成会议、交流或授课整理页；飞书自动纪要不默认存入知识库。用户要求“同步录音豆”“同步飞书最新对话”“检查智能纪要或妙记列表”“同步新录音”，或提供智能纪要列表、/minutes/me 列表链接时使用；已知单条妙记只下载用 feishu-fetch，已知单条妙记或 Docx 正式入库用 meeting-ingestion。",
+      "mutating": true
+    }
+  ]
+}

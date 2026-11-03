@@ -1,0 +1,4 @@
+interface:
+  display_name: "知识分析与内化"
+  short_description: "把完整材料整理为个人分析，经一次确认后保存并提取观点"
+  default_prompt: "使用 $knowledge-analysis 分析我指定的完整材料，先给候选分析和观点，等我一次确认后再内化入库。"

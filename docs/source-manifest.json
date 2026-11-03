@@ -1,0 +1,281 @@
+{
+  "description": "一次性提取来源指纹，仅作审阅记录；没有运行时依赖或同步功能。",
+  "files": [
+    {
+      "source": "agents/knowledge-base-agent/skills/_shared/knowledge-base-contract.md",
+      "sha256": "d35edbaa98356b37bae4969a5cb8badc44ac7010e6720c73631e077ecc2533db"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/_shared/references/diary-day-boundary.md",
+      "sha256": "dea3af70e069efe5d178c4475969d4e629e6396090c78fbfb3ea7617502df7f8"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/_shared/tests/test_upload_images.py",
+      "sha256": "172a12cc9c459b9a1ecda80b3ffe6e7cfa0e9224a883c83bc85e96fe5d21505b"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/_shared/scripts/prepare-image-upload-inputs.sh",
+      "sha256": "5580cd8b55f354765e0b9a6d60163b64cc8e06f5fba6835bfa0da1f505eb7b97"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/_shared/scripts/upload-images.sh",
+      "sha256": "631bfc74a70a739441485b5cc315cd96703ddd9a90470ca321a7512586759be8"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/_shared/scripts/upload-capture-images.sh",
+      "sha256": "0853c1237954a44b02b4490a74011daa92ec7274fe15a9a4418a65a396f612b6"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/audio-transcription/SKILL.md",
+      "sha256": "478e706635b0e75f1fa48be41ef8860765cb50f94159cfc90681c97b1b6dd170"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/audio-transcription/references/aliyun-paraformer.md",
+      "sha256": "9f5c4fb952fd0b8e33a961bf576498ae0db9ca0f4b6c8b771040203ba050e000"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/audio-transcription/references/siliconflow-sensevoice.md",
+      "sha256": "6491784348a7eb3594a04c02c1f470f003d8a566b90b0ab115cc3a4cc41878f0"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/audio-transcription/tests/test_transcribe_audio.py",
+      "sha256": "9142e32e35f87e25a49a5ad63e4181a94bd12a164e9c49d726c77cf1d2766cbe"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/audio-transcription/agents/openai.yaml",
+      "sha256": "f09a3f136f570d928a48d93b2008c8092d88171b7aa481be1d849c0612cad2f6"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/audio-transcription/scripts/transcribe_audio.py",
+      "sha256": "cea13481bb498c00651416e900854a23e5ef65e8950d94505094af7efa701c88"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/capture/SKILL.md",
+      "sha256": "19e08283589da2a866616ad21da2301970e90c6e645a5cdfa8abd023f8a8b6a5"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/capture/references/optional-inputs.md",
+      "sha256": "6264b13a8359ef0e12f112fe80c6238d6447b9bc53d8b44bab4d858cb225de16"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/capture/references/backup.md",
+      "sha256": "36935bb61208dbbeddd16c85999a09c3fadd69ace0151e26fc03e5f16bf9b0c1"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/capture/scripts/save_capture.py",
+      "sha256": "450fab47c772c404679dfe1dfe2a15226a2052e1bfd20c50b1347cbaebc7249c"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/enrich/SKILL.md",
+      "sha256": "0407e89f8e8fe4f9cfa4aeb49fb4bd7ed73a5da523f661462084434ad7d4347b"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/enrich/references/organization-page-template.md",
+      "sha256": "d6155aa298e2b3a450c3f7f0cbea516b9132460192e4722075833a58856465b9"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/enrich/references/media-account-page-template.md",
+      "sha256": "1a0ea1498841b201dfdbe6db8bd4f0aca8b84102b9669a4c0e076cee23a88bde"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/enrich/references/person-page-template.md",
+      "sha256": "9fe100298359bfe3ef7e9f70f2fe5876251a0c98c049f6d8a3e8513da24809cc"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/enrich/references/company-page-template.md",
+      "sha256": "85f9c697487f5ad0efbce71067e57f7c0b037d5db90aa1f4a133f14c3495b61a"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/enrich/references/personal-page-contract.md",
+      "sha256": "79fc7f0f0432d091df8cc205b338c9ef8f19fcca5d18e92780d96dadb8ea53cc"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/entity-propagation/SKILL.md",
+      "sha256": "a51cbecd9608e0172d0d34c4768fc34665bbcf658d8859c4ee20dfe9b3e0a517"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/entity-propagation/references/candidate-receipt.md",
+      "sha256": "025a14130ccf241e00c7b1b4dc7a69d1a7bcab38c73bc500930c6806f2b369ae"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/entity-propagation/agents/openai.yaml",
+      "sha256": "51db41f3ad515bf29ce89557cc0610428013ddd85d27b5a1680e332ccd06685c"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/entity-propagation/scripts/validate_entity_propagation.py",
+      "sha256": "a7a2eae791931d2e62819cd283225399e89ad45ac3b65cf3da637a5bf1f4716e"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/feishu-fetch/SKILL.md",
+      "sha256": "ccdeb1928c8add47f59fd1fe76d9f8ceefa57577d3164bfb240222171ac213ca"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/feishu-fetch/tests/test_fetch_minutes.py",
+      "sha256": "05952601c492d7d50a58a9bab6bce5c459cdbec26c99200ac92a2d74f84a23c9"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/feishu-fetch/agents/openai.yaml",
+      "sha256": "603d8f529445a9dc2c57489e514e1f30f00e394bafd945678a0f426aa0dc297c"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/feishu-fetch/scripts/fetch_minutes.py",
+      "sha256": "a9a4cb6fc82fcd80125085c1be5e9bafe9b5375ac8f4561202d0d129309e1b14"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/media-ingest/SKILL.md",
+      "sha256": "e9c482fefae0aa28ccc756b2a21d07e24df4553e86ae521fc7649aebaf4ba008"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/media-ingest/references/weixin.md",
+      "sha256": "0671a843653a587dd4bc157884357886affcba6f8791bf7e881b427cc02bc899"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/media-ingest/references/format-contracts.md",
+      "sha256": "679b4dd2cff01a5e37e4c97873e949c1527f05bb621b4eac0d858abcd5e7a54b"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/media-ingest/references/douyin.md",
+      "sha256": "47bbb2e4b39aceb0c5ed19807794c232880573cef4964cc101eea4a1e03b6110"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/media-ingest/tests/test_extract_douyin_transcript.py",
+      "sha256": "1cee5bb3b0e562f073db856d2ed4d3b56cae05b4dbd5435a4ae29381043e110c"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/media-ingest/scripts/extract_douyin_transcript.py",
+      "sha256": "8a4ecfda26852cfccfbc616925d9d40f61dedcc2a0afa064635c44600347fa8c"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/meeting-ingestion/SKILL.md",
+      "sha256": "5396f03efa555b36e92916a88cc114a49da8bd628a121245e05a36b1c02c37d5"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/meeting-ingestion/references/meeting-page-template.md",
+      "sha256": "4f2f06ddf8b8f10500c218bdd94794194342651f655e078c4049783e29a9a6c5"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/meeting-ingestion/references/exchange-page-template.md",
+      "sha256": "a40d211eb5962be96483b540a8526554a00410e9d5f09da449f50c653e1cef46"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/meeting-ingestion/tests/test_fetch_feishu_meeting_bundle.py",
+      "sha256": "437c52ce7aa6574b9a3713b4e2ef9fd4af57db71ac456098d3446d7e46a712c5"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/meeting-ingestion/tests/test_publish_external_asr_transcript.py",
+      "sha256": "2ae4bb2630498ebc2d759f7ea6c6d888b017bb37b0bf5f6f27f20db07836ecdd"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/meeting-ingestion/tests/test_validate_propagation.py",
+      "sha256": "3700ac050f3df0fe4d568f5798bef09deaafa6df31e6689bc834778eea6f2c7e"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/meeting-ingestion/tests/test_cleanup_external_asr_recording.py",
+      "sha256": "bd67c55680fe6be3979c5518815259f09f04846b67cc1c1e28f40d6524a95376"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/meeting-ingestion/scripts/cleanup_external_asr_recording.py",
+      "sha256": "71c60db60486fbd09907e03365d0f51375cdd146cc1f8e62b62698395eac0a4d"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/meeting-ingestion/scripts/publish_external_asr_transcript.py",
+      "sha256": "e3df1b28593cf7a7941551cc48d6676e82cb6551f8e586cad66c170960dfa92e"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/meeting-ingestion/scripts/fetch_feishu_meeting_bundle.py",
+      "sha256": "b385012869b819e84fd532cef70a71a4c04e861264b073336eb0f233247968cf"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/meeting-ingestion/scripts/validate_propagation.py",
+      "sha256": "798778da64840bae2fb9c9896faf176446b508d0eb620fd0c6466b4f3058abed"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/query/SKILL.md",
+      "sha256": "cc54ee1e5fe28a0f9406c2d919b1e4341c654a22a9c6692f8ac919a98929372b"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/sync-feishu-recordings/SKILL.md",
+      "sha256": "d00b73aa363bb31d5e87032797f04afadfb17678fc0aad94cd8b207076b36192"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/sync-feishu-recordings/tests/test_discover_feishu_records.py",
+      "sha256": "96a3f46666d2ce6050e874907fde13510ba51abf234ffd425b70e19f3a502996"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/sync-feishu-recordings/tests/test_stage_browser_recording.py",
+      "sha256": "f7088f78c19826c17f2f09665ef3baec564cdce309d401942237de5e938ecc55"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/sync-feishu-recordings/agents/openai.yaml",
+      "sha256": "6dda2785147da82bf7522e40c69283a360e62766feeb8d164646aa1143eeb8d1"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/sync-feishu-recordings/scripts/discover_feishu_records.py",
+      "sha256": "0fd1295d5b37c950a85909c11ad91f0a816688e0d44b3dc5c723dcfbaa5d341a"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/sync-feishu-recordings/scripts/stage_browser_recording.py",
+      "sha256": "7febd7e988ad1fc9acb776789eef7fe627b17dc89f3d048d8831aef07575bd70"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/RESOLVER.md",
+      "sha256": "299e923a997a8a75262c626806c4581874fbd2de9bb3d74d0f76572b5c496cc9"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/manifest.json",
+      "sha256": "3d0d4a801c425c3135ababcdc64bc2ee871131aa5ef0eecd6c61e0dc6cbe1853"
+    },
+    {
+      "source": "skills/ai-dialogue-ingest/SKILL.md",
+      "sha256": "e233af5ce460cbfe8998794269d134efeb1169b385e6ac7ce4744cc64a0304bb"
+    },
+    {
+      "source": "skills/ai-dialogue-ingest/references/browser-source.md",
+      "sha256": "5e97481920d098a3ced99b9ce90426a4d991a75c1bd824fd76490c92ff820602"
+    },
+    {
+      "source": "skills/ai-dialogue-ingest/tests/test_ingest_dialogue.py",
+      "sha256": "8f9f0163f36b2d29a7c051e2122d729ada0203c5bf49fb1195a635cfe78e3a87"
+    },
+    {
+      "source": "skills/ai-dialogue-ingest/agents/openai.yaml",
+      "sha256": "3aa3a47b89bbe73615f42e6ece253455bbea8b1a3fe2a493b2787b732702531d"
+    },
+    {
+      "source": "skills/ai-dialogue-ingest/scripts/ingest_dialogue.py",
+      "sha256": "b89ee21b09f0e5102bd34e9f678314997b75b34eb50dfbab2e94d0761d8c17c7"
+    },
+    {
+      "source": "skills/knowledge-analysis/SKILL.md",
+      "sha256": "01254dd4f79113ad24fbff20defc85dbddc439ed998959bc9560cd3f9d3f71d3"
+    },
+    {
+      "source": "skills/knowledge-analysis/agents/openai.yaml",
+      "sha256": "e53871b20962a3bb0d06f9a4af00c662b94ba43d9946739d91d12a2fb6b848ec"
+    },
+    {
+      "source": "agents/knowledge-base-agent/scripts/resolve-location.py",
+      "sha256": "a62ff05d0190067a743d9c71b203057bfa2938eb0352591528c8bd6597880a2e"
+    },
+    {
+      "source": "agents/knowledge-base-agent/scripts/validate_frontmatter.py",
+      "sha256": "c410a472a468b7db76b1e362f432fa1eca68dad63faa29835a666e9bcd1fa3a9"
+    },
+    {
+      "source": "agents/knowledge-base-agent/config/knowledge-base/知识库Schema.json",
+      "sha256": "23af6d027f77e35747de12d228f051791dc88d32756072a0046295398b1cd91d"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/teaching-ingestion/references/teaching-event-page-template.md",
+      "sha256": "cc221e4f73aac328115f1b75259af9348d1c0d51dc00e447fd97c787744be1e5"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/teaching-ingestion/scripts/link_feishu_teaching_source.py",
+      "sha256": "bb2b72bd2b4ac7d36e3d7f235ce9ed89cb5ad8f6446a06b86436c67d05dddbb0"
+    },
+    {
+      "source": "agents/knowledge-base-agent/skills/teaching-ingestion/tests/test_link_feishu_teaching_source.py",
+      "sha256": "01419cd00124c13ec93d4c8ff2be809f6ac4a703f20a7f7914463197a57af9c4"
+    }
+  ]
+}

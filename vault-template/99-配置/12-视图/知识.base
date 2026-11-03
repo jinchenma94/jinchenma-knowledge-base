@@ -1,0 +1,13 @@
+filters:
+  and:
+    - file.inFolder("30-知识/10-笔记")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 全部知识
+    order:
+      - file.name
+      - created
+    sort:
+      - property: created
+        direction: DESC

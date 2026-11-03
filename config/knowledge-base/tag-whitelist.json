@@ -1,0 +1,9 @@
+{
+  "rules": {"max_depth": 2, "require_evidence": true},
+  "active_tags": [
+    {"tag": "#知识管理", "definition": "知识组织与复用", "status": "active"},
+    {"tag": "#学习", "definition": "学习实践与方法", "status": "active"}
+  ],
+  "merged_tags": [],
+  "rejected_tags": []
+}

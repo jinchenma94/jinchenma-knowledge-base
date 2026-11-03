@@ -1,0 +1,13 @@
+filters:
+  and:
+    - file.inFolder("10-随记")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 全部随记
+    order:
+      - file.name
+      - created
+    sort:
+      - property: created
+        direction: DESC

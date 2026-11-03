@@ -1,0 +1,13 @@
+filters:
+  and:
+    - file.inFolder("60-人物关系/10-人物")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 全部人物
+    order:
+      - file.name
+      - created
+    sort:
+      - property: created
+        direction: DESC

@@ -1,0 +1,8 @@
+{
+  "brain_root": "/absolute/path/to/your-vault",
+  "timezone": "Asia/Shanghai",
+  "diary_day_start_hour": 6,
+  "feishu": {},
+  "media": {},
+  "images": {"mode": "local"}
+}

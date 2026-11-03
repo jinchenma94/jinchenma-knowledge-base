@@ -1,0 +1,4 @@
+interface:
+  display_name: "实体传导"
+  short_description: "从指定原始输入提取候选，经确认后更新人物、组织等页面和个人资料"
+  default_prompt: "使用 $entity-propagation 分析我指定的原始输入，先给出人物、组织与个人资料的更新候选。"

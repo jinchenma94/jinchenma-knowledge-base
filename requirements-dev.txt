@@ -1,0 +1,3 @@
+-r requirements-feishu.txt
+-r requirements-asr.txt
+pytest>=8,<10

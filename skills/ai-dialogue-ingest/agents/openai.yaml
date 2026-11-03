@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 对话沉淀"
+  short_description: "保存完整 AI 对话，并整理可复用的知识、创作素材与我的原话"
+  default_prompt: "使用 $ai-dialogue-ingest 保存当前对话原稿，并整理成保留我的原话的创作素材笔记。"

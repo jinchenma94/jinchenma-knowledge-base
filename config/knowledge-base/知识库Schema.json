@@ -1,0 +1,619 @@
+{
+  "schema_version": 4,
+  "name": "jinchenma-knowledge-base",
+  "status": "active",
+  "inbox": "00-收集箱/",
+  "default_read_excluded": [
+    "00-收集箱/",
+    "99-配置/",
+    "90-多媒体资源/",
+    ".临时/",
+    ".归档/"
+  ],
+  "frontmatter": {
+    "required": [
+      "type",
+      "created"
+    ],
+    "optional_everywhere": [
+      "protected",
+      "title",
+      "tags",
+      "aliases",
+      "topics",
+      "derived_from",
+      "source_url",
+      "author"
+    ],
+    "key_style": "snake_case",
+    "datetime_format": "YYYY-MM-DDTHH:mm:ss",
+    "date_format": "YYYY-MM-DD",
+    "omit_empty": true,
+    "flat_only": true,
+    "conditional": {
+      "protected": "原件必须 true；其他省略",
+      "derived_from": "基于其他材料整理的新页必须填写真实可追溯来源",
+      "source_url": "外部资料有可用原链接时保留",
+      "meeting_time": "已知事件时间时保留；不补造",
+      "participants": "已确认参与人时保留",
+      "published_urls": "有已核实发布地址时保留"
+    }
+  },
+  "relations": [
+    {
+      "key": "derived_from",
+      "name": "来源"
+    },
+    {
+      "key": "topics",
+      "name": "所属主题"
+    },
+    {
+      "key": "participants",
+      "name": "参与人"
+    }
+  ],
+  "fields": {
+    "type": {
+      "kind": "text"
+    },
+    "category": {
+      "kind": "text",
+      "note": "复盘等页面的细分类别"
+    },
+    "created": {
+      "kind": "datetime",
+      "note": "按实际精度保留；仅知日期时允许 YYYY-MM-DD，已知时间用大写 T，不补造时间。"
+    },
+    "tags": {
+      "kind": "list",
+      "note": "值来自 tag-whitelist.json，校验只提醒"
+    },
+    "aliases": {
+      "kind": "list"
+    },
+    "title": {
+      "kind": "text"
+    },
+    "date": {
+      "kind": "date"
+    },
+    "location": {
+      "kind": "text"
+    },
+    "recorded_start": {
+      "kind": "datetime"
+    },
+    "recorded_end": {
+      "kind": "datetime"
+    },
+    "source_platform": {
+      "kind": "text"
+    },
+    "source_url": {
+      "kind": "text"
+    },
+    "source_id": {
+      "kind": "text",
+      "note": "外部来源的唯一编号，没有 URL 时用来去重；原 video_id 并入。飞书来源用下面三个字段"
+    },
+    "author": {
+      "kind": "text_or_link",
+      "note": "作者有人物页时写 Wiki 链接"
+    },
+    "published_at": {
+      "kind": "datetime"
+    },
+    "topics": {
+      "kind": "link_list"
+    },
+    "derived_from": {
+      "kind": "link_list",
+      "note": "来源可以在库外，写清出处"
+    },
+    "participants": {
+      "kind": "link_list"
+    },
+    "meeting_time": {
+      "kind": "datetime"
+    },
+    "workspace_path": {
+      "kind": "text"
+    },
+    "status": {
+      "kind": "text"
+    },
+    "period_start": {
+      "kind": "date"
+    },
+    "period_end": {
+      "kind": "date"
+    },
+    "post_id": {
+      "kind": "text"
+    },
+    "platforms": {
+      "kind": "list",
+      "enum": [
+        "X",
+        "微信公众号",
+        "抖音",
+        "小红书",
+        "视频号",
+        "B站",
+        "YouTube",
+        "知乎"
+      ]
+    },
+    "published_urls": {
+      "kind": "list"
+    },
+    "role": {
+      "kind": "text"
+    },
+    "relationship": {
+      "kind": "list"
+    },
+    "email": {
+      "kind": "list"
+    },
+    "x": {
+      "kind": "text"
+    },
+    "linkedin": {
+      "kind": "text"
+    },
+    "minute_token": {
+      "kind": "text",
+      "note": "飞书妙记编号；录音同步去重用"
+    },
+    "note_id": {
+      "kind": "text",
+      "note": "飞书智能纪要编号；录音同步去重用"
+    },
+    "doc_token": {
+      "kind": "text",
+      "note": "飞书文档编号；录音同步去重用"
+    },
+    "replaces": {
+      "kind": "link_list",
+      "note": "更正旧记录时指向被更正的旧页；旧页不改"
+    },
+    "protected": {
+      "kind": "boolean",
+      "note": "只写 true 表示原件保护；省略即允许在任务授权范围内修改，不写 false。正文和元数据都受保护。"
+    },
+    "updated": {
+      "kind": "datetime",
+      "note": "保留既有运营复盘元数据；新页优先使用既有通用字段。"
+    },
+    "account": {
+      "kind": "text",
+      "note": "保留既有运营复盘元数据；新页优先使用既有通用字段。"
+    },
+    "period": {
+      "kind": "text",
+      "note": "保留既有运营复盘元数据；新页优先使用既有通用字段。"
+    },
+    "focus": {
+      "kind": "text",
+      "note": "保留既有运营复盘元数据；新页优先使用既有通用字段。"
+    },
+    "source": {
+      "kind": "text",
+      "note": "保留历史随记的来源说明；新外部来源优先 source_url，派生页用 derived_from。"
+    }
+  },
+  "page_types": [
+    {
+      "name": "随记",
+      "paths": [
+        "10-随记/"
+      ],
+      "required": [],
+      "optional": [
+        "replaces",
+        "source"
+      ]
+    },
+    {
+      "name": "日记",
+      "paths": [
+        "11-日记/"
+      ],
+      "required": [],
+      "optional": [
+        "date",
+        "location",
+        "replaces",
+        "category",
+        "period_start",
+        "period_end"
+      ]
+    },
+    {
+      "name": "逐字稿",
+      "paths": [
+        "12-逐字稿/"
+      ],
+      "required": [],
+      "optional": [
+        "recorded_start",
+        "recorded_end",
+        "source_platform",
+        "source_url",
+        "source_id",
+        "minute_token",
+        "note_id",
+        "doc_token"
+      ]
+    },
+    {
+      "name": "收藏",
+      "paths": [
+        "14-收藏/"
+      ],
+      "required": [],
+      "optional": [
+        "title",
+        "source_platform",
+        "source_url",
+        "source_id",
+        "author",
+        "published_at",
+        "minute_token",
+        "note_id",
+        "doc_token"
+      ]
+    },
+    {
+      "name": "AI对话",
+      "paths": [
+        "13-AI对话/"
+      ],
+      "required": [],
+      "optional": [
+        "source_platform"
+      ]
+    },
+    {
+      "name": "索引",
+      "paths": [
+        "01-索引/",
+        "编译日志.md"
+      ],
+      "required": [],
+      "optional": []
+    },
+    {
+      "name": "工作台",
+      "paths": [
+        "02-工作台/"
+      ],
+      "required": [],
+      "optional": [
+        "category",
+        "period_start",
+        "period_end",
+        "updated"
+      ],
+      "note": "当前工作入口与按日期保存的工作盘点；具体任务的最新状态以使用者配置的任务系统为准。"
+    },
+    {
+      "name": "主题",
+      "paths": [
+        "30-知识/00-主题/"
+      ],
+      "required": [],
+      "optional": []
+    },
+    {
+      "name": "观点",
+      "paths": [
+        "30-知识/11-观点/"
+      ],
+      "required": [],
+      "optional": [
+        "topics",
+        "derived_from"
+      ]
+    },
+    {
+      "name": "知识",
+      "paths": [
+        "30-知识/10-笔记/"
+      ],
+      "required": [],
+      "optional": [
+        "topics",
+        "derived_from"
+      ]
+    },
+    {
+      "name": "方法",
+      "paths": [
+        "30-知识/12-方法/"
+      ],
+      "required": [],
+      "optional": [
+        "topics",
+        "derived_from"
+      ],
+      "note": "提示词放 30-知识/12-方法/提示词/"
+    },
+    {
+      "name": "人物",
+      "paths": [
+        "60-人物关系/10-人物/"
+      ],
+      "required": [],
+      "optional": [
+        "role",
+        "relationship",
+        "location",
+        "email",
+        "x",
+        "linkedin",
+        "derived_from"
+      ]
+    },
+    {
+      "name": "组织",
+      "paths": [
+        "60-人物关系/11-组织/"
+      ],
+      "required": [],
+      "optional": [
+        "derived_from"
+      ]
+    },
+    {
+      "name": "媒体账号",
+      "paths": [
+        "61-媒体账号/"
+      ],
+      "required": [],
+      "optional": [
+        "platforms",
+        "source_url",
+        "derived_from"
+      ],
+      "note": "自媒体账号；背后的人或公司在正文链接"
+    },
+    {
+      "name": "会议",
+      "paths": [
+        "20-交流/11-会议/"
+      ],
+      "required": [],
+      "optional": [
+        "meeting_time",
+        "participants",
+        "derived_from"
+      ],
+      "note": "有议题或待办"
+    },
+    {
+      "name": "交流",
+      "paths": [
+        "20-交流/10-交谈/"
+      ],
+      "required": [],
+      "optional": [
+        "meeting_time",
+        "participants",
+        "derived_from"
+      ],
+      "note": "无预设议题"
+    },
+    {
+      "name": "授课",
+      "paths": [
+        "20-交流/12-授课/"
+      ],
+      "required": [],
+      "optional": [
+        "meeting_time",
+        "participants",
+        "derived_from"
+      ],
+      "note": "用户主讲或主要分享的课、直播、工作坊"
+    },
+    {
+      "name": "项目",
+      "paths": [
+        "40-项目/"
+      ],
+      "required": [],
+      "optional": [
+        "workspace_path",
+        "status"
+      ],
+      "note": "只放项目主页，项目文件留在工作区"
+    },
+    {
+      "name": "复盘",
+      "paths": [
+        "31-复盘/"
+      ],
+      "required": [],
+      "optional": [
+        "period_start",
+        "period_end",
+        "derived_from",
+        "category",
+        "title",
+        "updated",
+        "account",
+        "period",
+        "focus"
+      ],
+      "note": "按时间或事件回顾；手写原稿加 protected: true，持续整理的分析省略 protected。"
+    },
+    {
+      "name": "推文",
+      "paths": [
+        "50-内容创作/12-作品/10-推文/",
+        "50-内容创作/11-草稿/"
+      ],
+      "required": [],
+      "optional": [
+        "post_id",
+        "platforms",
+        "published_urls"
+      ]
+    },
+    {
+      "name": "长文",
+      "paths": [
+        "50-内容创作/12-作品/11-长文/",
+        "50-内容创作/11-草稿/"
+      ],
+      "required": [],
+      "optional": [
+        "title",
+        "platforms",
+        "published_urls"
+      ]
+    },
+    {
+      "name": "口播稿",
+      "paths": [
+        "50-内容创作/12-作品/12-口播稿/",
+        "50-内容创作/11-草稿/"
+      ],
+      "required": [],
+      "optional": [
+        "title",
+        "platforms",
+        "published_urls"
+      ]
+    },
+    {
+      "name": "个人资料",
+      "paths": [
+        "99-配置/10-个人资料/"
+      ],
+      "required": [],
+      "optional": []
+    },
+    {
+      "name": "素材",
+      "paths": [
+        "50-内容创作/10-素材/"
+      ],
+      "required": [],
+      "optional": [
+        "category"
+      ]
+    },
+    {
+      "name": "授课稿",
+      "paths": [
+        "50-内容创作/12-作品/13-授课稿/",
+        "50-内容创作/11-草稿/"
+      ],
+      "required": [],
+      "optional": [
+        "platforms",
+        "published_urls"
+      ]
+    },
+    {
+      "name": "短内容",
+      "paths": [
+        "50-内容创作/12-作品/10-推文/",
+        "50-内容创作/11-草稿/"
+      ],
+      "required": [],
+      "optional": [
+        "platforms",
+        "published_urls"
+      ]
+    }
+  ],
+  "directories": [
+    {
+      "dir": "00-收集箱/",
+      "purpose": "暂未确定归属"
+    },
+    {
+      "dir": "01-索引/",
+      "purpose": "知识库导航与索引入口"
+    },
+    {
+      "dir": "02-工作台/",
+      "purpose": "当前工作主线、重点、飞书入口及按日期保存的工作盘点"
+    },
+    {
+      "dir": "10-随记/",
+      "purpose": "想法、观察、灵感和经历原件"
+    },
+    {
+      "dir": "11-日记/",
+      "purpose": "按日记录和每日汇总"
+    },
+    {
+      "dir": "12-逐字稿/",
+      "purpose": "本人参与的交谈、会议、授课原文"
+    },
+    {
+      "dir": "13-AI对话/",
+      "purpose": "完整 AI 对话原稿"
+    },
+    {
+      "dir": "14-收藏/",
+      "purpose": "外部原始材料"
+    },
+    {
+      "dir": "20-交流/",
+      "purpose": "交谈、会议和授课整理纪要"
+    },
+    {
+      "dir": "30-知识/",
+      "purpose": "主题、笔记、观点和方法"
+    },
+    {
+      "dir": "31-复盘/",
+      "purpose": "周、月、年、专项复盘"
+    },
+    {
+      "dir": "40-项目/",
+      "purpose": "项目主页，实际文件保留在工作区"
+    },
+    {
+      "dir": "50-内容创作/",
+      "purpose": "素材、草稿和作品"
+    },
+    {
+      "dir": "60-人物关系/",
+      "purpose": "人物和组织"
+    },
+    {
+      "dir": "61-媒体账号/",
+      "purpose": "媒体账号档案"
+    },
+    {
+      "dir": "90-多媒体资源/",
+      "purpose": "本库附件；大媒体留在个人空间媒体区"
+    },
+    {
+      "dir": "99-配置/",
+      "purpose": "个人资料、模板和视图"
+    }
+  ],
+  "protection": {
+    "default_when_absent": "editable",
+    "original_types": [
+      "随记",
+      "日记",
+      "逐字稿",
+      "AI对话",
+      "收藏"
+    ],
+    "original_paths": [
+      "50-内容创作/12-作品/"
+    ],
+    "note": "原件包括但不限于这些类型及路径；手写复盘原稿等其他原件同样标 true。新派生页可以修改，来源页保持不变。"
+  }
+}

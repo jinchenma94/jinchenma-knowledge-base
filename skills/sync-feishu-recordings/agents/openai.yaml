@@ -1,0 +1,4 @@
+interface:
+  display_name: "飞书对话记录同步"
+  short_description: "双源发现飞书录音，增量保存完整逐字稿和独立整理页，摘要仅供查漏"
+  default_prompt: "Use $sync-feishu-recordings to sync full Feishu transcripts and create grounded summaries without archiving automatic AI-note snapshots."

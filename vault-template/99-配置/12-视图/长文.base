@@ -1,0 +1,13 @@
+filters:
+  and:
+    - file.inFolder("50-内容创作/12-作品/11-长文")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 全部长文
+    order:
+      - file.name
+      - created
+    sort:
+      - property: created
+        direction: DESC

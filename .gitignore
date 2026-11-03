@@ -1,0 +1,7 @@
+config/*.local.json
+.local/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.pytest_cache/
