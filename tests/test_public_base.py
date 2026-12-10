@@ -85,7 +85,7 @@ def test_empty_sync_bootstrap_binding_and_same_timestamp(tmp_path):
         assert boundary['minutes']['create_time']==start
         ai={'doc_token':'sameTime','title':'智能纪要：虚构','source_url':'https://example.feishu.cn/docx/sameTime','create_time':start,'identity':'smart_note','minutes_url':None,'gaps':[]}
         with mock.patch.object(m,'ai_note_search_page',return_value=([ai],False,None)),mock.patch.object(m,'validate_remote_candidate',side_effect=lambda _c,_v,x:x),mock.patch.object(m,'minutes_search_page',return_value=([],False,None)):
-            result=m.discover(args)
+            m.discover(args)
         queue=json.loads((base/args.output).read_text())
         assert any(item.get('doc_token')=='sameTime' for item in queue['items'])
         assert not m.DEFAULT_SYNC_LEDGER.exists()
