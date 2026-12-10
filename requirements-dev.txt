@@ -1,3 +1,4 @@
 -r requirements-feishu.txt
 -r requirements-asr.txt
 pytest>=8,<10
+ruff>=0.15,<1
