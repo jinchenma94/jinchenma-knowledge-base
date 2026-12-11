@@ -104,3 +104,13 @@ Copyright © 2026 金尘马（Jinchenma）。
 > 原项目采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)；本版本修改了……，仅供非商业用途。
 
 上述说明是许可概要，完整权利、条件、例外和限制以 LICENSE 为准。外部依赖适用其各自许可证；使用者自行保存的知识内容不因使用本底座而自动采用本许可。本项目属于源码公开、非商业许可项目。
+
+## 关于作者
+
+我是金尘马，AI 内容创作者、企业 AI 实战讲师，也是[尘AI派](https://chenaipai.com)社群的主理人。
+
+- X：[@jinchenma_ai](https://x.com/jinchenma_ai)
+- 抖音：[金尘马](https://v.douyin.com/n51hDk8pmGs)（抖音号 78151715599）
+- 小红书：[金尘马](https://xhslink.com/m/8KZ5NO7DW29)（小红书号 5908880646）
+- B 站：[金尘马](https://space.bilibili.com/3690985529805565)
+- 微信公众号、微信视频号：在微信对应入口搜索「金尘马」。
